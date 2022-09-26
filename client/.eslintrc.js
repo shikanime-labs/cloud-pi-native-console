@@ -2,12 +2,11 @@ module.exports = {
   root: true,
   extends: [
     'standard',
-    'eslint:recommended',
-    'plugin:vue/vue3-recommended',
-    'plugin:cypress/recommended',
   ],
   plugins: [
     'vue',
+    'import',
+    'promise',
   ],
   parserOptions: {
     ecmaVersion: 12,
@@ -23,4 +22,12 @@ module.exports = {
     'vue/no-v-html': 0,
     'no-irregular-whitespace': 0,
   },
+  overrides: [
+    {
+      files: ['**/src/**/*.spec.{j,t}s?(x)'],
+      env: {
+        jest: true,
+      },
+    },
+  ],
 }
