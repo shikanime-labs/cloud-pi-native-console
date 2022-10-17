@@ -1,26 +1,44 @@
-# DSO Portal - Client
+# Console Cloud PI Native - Client
 
 ## Installation
 
-`npm i`
+```sh
+npm install
+```
 
-## Lancement de l\'app
+## Lancement de l'app
 
-`npm run dev`
+```sh
+npm run dev
+```
 
 ## Lancement des tests unitaires
 
-`npm run test`
-
-## Lancement des tests e2e et de composant
-
-`npm run test:e2e`
+```sh
+npm run test
+```
 
 ## Formattage du code
 
-`npm run format:js`
+```sh
+# Lister les problèmes de formatage
+npm run lint
 
-`npm run format:css`
+# Régler automatiquement les problèmes de formatage
+npm run format
+```
+
+## Build de l'app
+
+```sh
+npm run build
+```
+
+## Prévisualisation du code de production
+
+```sh
+npm run preview
+```
 
 ## Crédits
 
