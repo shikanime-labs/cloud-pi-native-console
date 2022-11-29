@@ -5,6 +5,7 @@ import {
   keycloakClientId,
   keycloakClientSecret,
   sessionSecret,
+  port,
 } from './env.js'
 
 const userPayloadMapper = (userPayload) => ({
@@ -15,7 +16,7 @@ const userPayloadMapper = (userPayload) => ({
 })
 
 export const keycloakConf = {
-  appOrigin: 'http://localhost:4000',
+  appOrigin: `http://localhost:${port}`,
   keycloakSubdomain: `${keycloakDomain}/realms/${keycloakRealm}`,
   clientId: keycloakClientId,
   clientSecret: keycloakClientSecret,
