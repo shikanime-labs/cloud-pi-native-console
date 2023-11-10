@@ -70,7 +70,7 @@ describe('Admin quotas routes', () => {
   })
 
   // GET
-  describe('getAssociatedEnvironmentsController', () => {
+  describe('getQuotaAssociatedEnvironmentsController', () => {
     it('Should retrieve a quota\'s associated environments', async () => {
       const quota = getRandomQuota('myQuota')
       // @ts-ignore
@@ -157,7 +157,7 @@ describe('Admin quotas routes', () => {
 
       const response = await app.inject({ headers: { admin: 'admin' } })
       // @ts-ignore
-        .patch(`/${quota.id}`)
+        .patch(`/${quota.id}/privacy`)
         .body({ isPrivate: quota.isPrivate })
         .end()
 
