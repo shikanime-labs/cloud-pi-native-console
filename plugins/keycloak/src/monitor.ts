@@ -4,7 +4,7 @@ import axios from 'axios'
 const monitor = async (instance: Monitor): Promise<MonitorInfos> => {
   instance.lastStatus.lastUpdateTimestamp = (new Date()).getTime()
   try {
-    const res = await axios.get(`${requiredEnv('HARBOR_URL')}/api/v2.0/health`, {
+    const res = await axios.get(requiredEnv('KEYCLOAK_URL'), {
       validateStatus: (res) => res === 200,
     })
     if (res.status === 200) { // 200 only means api responds
@@ -18,6 +18,7 @@ const monitor = async (instance: Monitor): Promise<MonitorInfos> => {
   } catch (error) {
     instance.lastStatus.message = 'Erreur lors la requête'
     instance.lastStatus.status = MonitorStatus.UNKNOW
+    instance.lastStatus.cause = error
   }
   return instance.lastStatus
 }
