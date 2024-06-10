@@ -134,7 +134,7 @@ describe('Cluster Store', () => {
   it('Should delete cluster by api call', async () => {
     const clusterId = '00000000-0000-0000-0000-000000000000'
 
-    apiClientDelete.mockReturnValueOnce(Promise.resolve({}))
+    apiClientDelete.mockReturnValueOnce(Promise.resolve({ status: 204 }))
     const adminClusterStore = useAdminClusterStore()
 
     await adminClusterStore.deleteCluster(clusterId)
