@@ -3,6 +3,7 @@ import { onMounted } from 'vue'
 import type { AdminToken } from '@cpn-console/shared'
 import { getAdminPermLabelsByValue } from '@cpn-console/shared'
 import { useAdminTokenStore } from '@/stores/admin-token.js'
+import type { SimpleToken } from '@/components/TokenForm.vue'
 
 const statusWording: Record<AdminToken['status'], string> = {
   active: 'Actif',
@@ -23,9 +24,14 @@ const adminTokenStore = useAdminTokenStore()
 
 const tokens = ref<AdminToken[]>([])
 const displayRevoked = ref(false)
+const displayNewTokenForm = ref(false)
+const deleteTokenId = ref('')
+const deleteModalOpened = ref(false)
 
-async function deleteToken(id: AdminToken['id']) {
-  await adminTokenStore.deleteToken(id)
+async function deleteToken() {
+  await adminTokenStore.deleteToken(deleteTokenId.value)
+  deleteTokenId.value = ''
+  deleteModalOpened.value = false
   await getAllTokens()
 }
 
@@ -42,7 +48,7 @@ const rows = computed(() => tokens.value.length
       cellAttrs: {
         class: `fr-fi-close-line justify-center ${token.status === 'active' ? 'cursor-pointer fr-text-default--warning' : 'cursor-not-allowed'}`,
         title: 'Supprimer',
-        onClick: () => deleteToken(token.id),
+        onClick: () => { deleteModalOpened.value = true; deleteTokenId.value = token.id },
       },
     },
   ]))
@@ -57,6 +63,20 @@ const rows = computed(() => tokens.value.length
 
 async function getAllTokens() {
   tokens.value = await adminTokenStore.listTokens({ withRevoked: displayRevoked.value })
+}
+
+const formProps = ref<{ exposedToken?: string }>({ exposedToken: undefined })
+async function createToken(token: SimpleToken) {
+  const exposedToken = await adminTokenStore.createToken({
+    permissions: '2',
+    ...token,
+  })
+  formProps.value.exposedToken = exposedToken.password
+  getAllTokens()
+}
+
+async function resetForm() {
+  formProps.value.exposedToken = undefined
 }
 
 function switchDisplayRevoked() {
@@ -76,13 +96,24 @@ onMounted(async () => {
   <div
     class="w-full"
   >
-    <AdminTokenForm
-      @create="getAllTokens"
+    <DsfrButton
+      v-if="!displayNewTokenForm"
+      label="Créer un nouveau jeton"
+      data-testid="showNewTokenFormBtn"
+      secondary
+      @click="displayNewTokenForm = true"
+    />
+    <TokenForm
+      v-else
+      :mandatory-expiration="false"
+      :exposed-token="formProps.exposedToken"
+      @create="(token: SimpleToken) => createToken(token)"
+      @reset="resetForm"
     />
   </div>
   <div>
     <DsfrTable
-      data-testid="adminTokenTable"
+      data-testid="tokenTable"
       :headers="headers"
       :rows="rows"
     />
@@ -93,4 +124,17 @@ onMounted(async () => {
     secondary
     @click="switchDisplayRevoked"
   />
+  <DsfrModal
+    v-model:opened="deleteModalOpened"
+    title="Confirmer la suppression du token"
+    :is-alert="true"
+    @close="deleteModalOpened = false"
+  >
+    <DsfrButton
+      data-testid="confirmDeletionBtn"
+      label="Supprimer"
+      secondary
+      @click="deleteToken"
+    />
+  </DsfrModal>
 </template>
