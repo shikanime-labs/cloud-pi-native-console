@@ -27,20 +27,61 @@ export const projectSelect = {
     select: {
       id: true,
       name: true,
-      clusterId: true,
       cpu: true,
       gpu: true,
       memory: true,
       autosync: true,
+      cluster: {
+        select: {
+          id: true,
+          label: true,
+          zone: {
+            select: {
+              slug: true,
+            },
+          },
+        },
+      },
     },
   },
-  clusters: {
+  deployments: {
     select: {
       id: true,
-      label: true,
-      zone: {
+      name: true,
+      autosync: true,
+      environment: {
         select: {
-          slug: true,
+          id: true,
+          name: true,
+          cluster: {
+            select: {
+              id: true,
+              label: true,
+              zone: {
+                select: {
+                  slug: true,
+                },
+              },
+            },
+          },
+          cpu: true,
+          gpu: true,
+          memory: true,
+          autosync: true,
+        },
+      },
+      deploymentSources: {
+        select: {
+          type: true,
+          path: true,
+          targetRevision: true,
+          helmValuesFiles: true,
+          repository: {
+            select: {
+              id: true,
+              internalRepoName: true,
+            },
+          },
         },
       },
     },
